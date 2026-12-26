@@ -1,0 +1,90 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+  color-scheme: dark;
+}
+
+.dark {
+  color-scheme: dark;
+}
+
+body {
+  margin: 0;
+  font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  overflow: hidden;
+  background-color: #050c14;
+}
+
+.pixel-art {
+  image-rendering: pixelated;
+  image-rendering: crisp-edges;
+}
+
+.pixel-hud-bg {
+  background-color: #050c14;
+  background-image:
+    linear-gradient(to right, rgba(56, 232, 255, 0.045) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(56, 232, 255, 0.045) 1px, transparent 1px);
+  background-size: 16px 16px;
+}
+
+.pixel-card {
+  border: 1px solid rgba(56, 232, 255, 0.22);
+  box-shadow:
+    inset 0 1px 0 rgba(56, 232, 255, 0.1),
+    0 4px 18px rgba(0, 0, 0, 0.45);
+}
+
+.pixel-glow-text {
+  text-shadow:
+    0 0 8px rgba(56, 232, 255, 0.65),
+    0 0 18px rgba(14, 165, 233, 0.35);
+}
+
+.pixel-font {
+  font-family: "Consolas", "Cascadia Mono", "JetBrains Mono", ui-monospace, monospace;
+  letter-spacing: 0.06em;
+}
+
+@keyframes scanBlink {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.35; }
+}
+
+.scan-blink {
+  animation: scanBlink 1.3s steps(2, end) infinite;
+}
+
+@keyframes thinkShimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+
+.think-shimmer {
+  background: linear-gradient(90deg, #94a3b8 0%, #38e8ff 50%, #94a3b8 100%);
+  background-size: 200% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: thinkShimmer 2.2s linear infinite;
+}
+
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(56, 232, 255, 0.22);
+  border-radius: 2px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(56, 232, 255, 0.45);
+}

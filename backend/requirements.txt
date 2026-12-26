@@ -1,0 +1,17 @@
+fastapi>=0.120,<1
+uvicorn[standard]>=0.38,<1
+python-multipart>=0.0.20
+pydantic-settings>=2.10,<3
+httpx>=0.28,<1
+beautifulsoup4>=4.13,<5
+ddgs>=9,<11
+youtube-transcript-api>=1.2,<2
+pillow>=12
+numpy>=2.3,<3
+onnxruntime>=1.24
+tesserocr>=2.13
+av>=16
+faster-whisper>=1.2
+pytest>=9
+pytest-asyncio>=1
+ruff>=0.11
