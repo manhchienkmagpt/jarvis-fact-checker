@@ -24,21 +24,27 @@ SKILL_ALIASES: dict[str, SkillName] = {
 }
 
 _CHECKING_PATTERNS = re.compile(
-    r"(có thật không|thật hay giả|tin giả|tin thật|fake|deepfake|xác minh|kiểm chứng|kiểm tra|"
-    r"check giúp|check bài|ảnh ghép|cắt ghép|chỉnh sửa|ai tạo|giọng ai|lừa đảo|scam|bóc phốt|"
-    r"đúng sự thật|sai sự thật|chính xác không|đáng tin không|fact[\s-]?check|verify)",
+    r"(có thật không|thật hay giả|xác minh|kiểm chứng|kiểm tra|check\b|soi giúp|"
+    r"đúng sự thật|sai sự thật|chính xác không|đáng tin không|fact[\s-]?check|verify|"
+    r"thật hay fake|thật hay ai|ai tạo hay thật|ảnh thật hay ai)",
+    re.IGNORECASE,
+)
+
+_CHECKING_TOPIC_HINTS = re.compile(
+    r"(tin giả|tin thật|fake|deepfake|ảnh ghép|cắt ghép|chỉnh sửa|ai tạo|giọng ai|lừa đảo|scam)",
     re.IGNORECASE,
 )
 
 _SUMMARIZE_PATTERNS = re.compile(
     r"(tóm tắt|tổng hợp|tldr|tl;dr|nội dung chính|ý chính|nói về gì|nói gì vậy|"
-    r"rút gọn|điểm quan trọng|summarize|summary|bài này nói gì|video này nói gì|clip này nói gì)",
+    r"rút gọn|điểm quan trọng|chốt lại|nói ngắn gọn|summarize|summary|bài này nói gì|video này nói gì|clip này nói gì)",
     re.IGNORECASE,
 )
 
 _QUESTIONING_PATTERNS = re.compile(
-    r"(là ai|là gì|tại sao|vì sao|như thế nào|giải thích|nghĩa là gì|bối cảnh|chi tiết|"
-    r"nguồn nào|tìm thêm|cập nhật mới|so với|khác gì|hỏi về|cho tôi hỏi|thắc mắc|\?)",
+    r"(là ai|là gì|tại sao|vì sao|như thế nào|xử lý thế nào|làm thế nào|làm sao|"
+    r"giải thích|nghĩa là gì|bối cảnh|chi tiết|khác nhau|trực thuộc|nhiệm vụ gì|"
+    r"nguồn nào|tìm thêm|cập nhật mới|so với|khác gì|hỏi về|cho tôi hỏi|thắc mắc)",
     re.IGNORECASE,
 )
 
@@ -94,6 +100,7 @@ async def resolve_skill_intent(
         return "checking", "", "Không có câu hỏi cụ thể -> mặc định kiểm chứng bài đăng hiện tại.", False
 
     hit_check = bool(_CHECKING_PATTERNS.search(text))
+    hit_topic = bool(_CHECKING_TOPIC_HINTS.search(text))
     hit_sum = bool(_SUMMARIZE_PATTERNS.search(text))
     hit_q = bool(_QUESTIONING_PATTERNS.search(text))
 
@@ -103,6 +110,8 @@ async def resolve_skill_intent(
         return "summarize", text, "Phát hiện ý định tổng hợp / tóm tắt nội dung quan trọng.", False
     if hit_q and not hit_check and not hit_sum:
         return "questioning", text, "Phát hiện câu hỏi làm rõ thông tin hoặc bối cảnh liên quan.", False
+    if hit_topic and not hit_q and not hit_sum:
+        return "checking", text, "Phát hiện dấu hiệu nghi vấn tin giả/deepfake cần xác minh.", False
 
     # Ambiguous or mixed intent -> use lightweight agy router (effort: low)
     if allow_llm_router and agy_client.cfg.agy_enabled:
